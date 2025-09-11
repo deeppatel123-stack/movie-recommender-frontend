@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import RecommendCard from './components/RecommendCard'
 
+// 👇 yaha apna backend ka URL ek constant me rakha
+const API_URL = "https://movie-recommender-backend-570y.onrender.com"
 
 export default function App() {
     const [query, setQuery] = useState('')
@@ -8,14 +10,13 @@ export default function App() {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
 
-
     async function handleSearch(e) {
         e.preventDefault()
         if (!query.trim()) return
         setLoading(true)
         setError(null)
         try {
-            const res = await fetch('http://localhost:8000/predict', {
+            const res = await fetch(`${API_URL}/predict`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ title: query, top_k: 8 })
@@ -30,7 +31,6 @@ export default function App() {
         }
     }
 
-
     return (
         <div className="container">
             <h1>Movie Recommender</h1>
@@ -43,10 +43,8 @@ export default function App() {
                 <button type="submit">Search</button>
             </form>
 
-
             {loading && <p>Loading…</p>}
             {error && <p className="error">{error}</p>}
-
 
             <div className="results">
                 {results.length === 0 && !loading && <p>No recommendations yet — try a title from the dataset.</p>}
