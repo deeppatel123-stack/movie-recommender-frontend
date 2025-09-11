@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import RecommendCard from './components/RecommendCard'
 
-// 👇 yaha apna backend ka URL ek constant me rakha
+// ✅ Backend Render URL
 const API_URL = "https://movie-recommender-backend-570y.onrender.com"
 
 export default function App() {
