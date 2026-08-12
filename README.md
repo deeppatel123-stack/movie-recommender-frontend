@@ -62,3 +62,7 @@ movie-recommender-frontend/
 ├── netlify.toml
 ├── .gitignore
 └── README.md
+
+
+Developed by :-
+Deep Patel
